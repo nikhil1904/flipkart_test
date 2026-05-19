@@ -48,10 +48,12 @@ class RateLimiter:
                     min_remaining_quota = min(min_remaining_quota, result.remaining_quota)
                     max_retry_after = max(max_retry_after, result.retry_after_ms)
             if failing_rule is None:
-                final_result = RateLimitResult.allowed(min_remaining_quota) if min_remaining_quota != float('inf') else 0
+                if min_remaining_quota == float('inf'):
+                    final_result = RateLimitResult.allowed(0)
+                else:
+                    final_result = RateLimitResult.allowed(int(min_remaining_quota))
             else:
-                final_result = RateLimitResult.throttled(failing_rule, min_remaining_quota, max_retry_after)
-                final_result.remaining_quota = int(min_remaining_quota) if min_remaining_quota != float('inf') else 0
+                final_result = RateLimitResult.throttled(failing_rule, int(min_remaining_quota) if min_remaining_quota != float('inf') else 0, max_retry_after)
         return final_result
 
     def _blocking_evaluate(self, request: Request) -> RateLimitResult:

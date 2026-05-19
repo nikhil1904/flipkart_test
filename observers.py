@@ -9,5 +9,6 @@ class Observers(ABC):
 
 
 class ConsoleObserver(Observers):
+    #TODO
     def update(self, *args, **kwargs):
         print(args, kwargs)

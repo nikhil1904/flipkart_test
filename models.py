@@ -13,7 +13,7 @@ class Request:
 @dataclass
 class RateLimitResult:
     status: Status
-    evaluated_at: float | time
+    evaluated_at: float
     throttled_by_rule: Optional[str] = None
     remaining_quota: int = 0
     retry_after_ms: int = 0

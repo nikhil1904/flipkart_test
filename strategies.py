@@ -90,6 +90,14 @@ class SlidingWindowStrategy(Strategy):
             remaining = max(0, self.max_requests - current_count)
             return False, remaining, retry_after_ms
 
+class FixedWindowStrategy(Strategy):
+    #TODO
+    pass
+
+class TokenBucketStrategy(Strategy):
+    #TODO
+    pass
+
 
 def create_strategy(strategy_type: StrategyType, name:str,  **params):
     strategies = {
